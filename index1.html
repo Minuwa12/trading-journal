@@ -1,0 +1,2027 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Duo Trading Journal Pro (Lifetime)</title>
+  <style>
+    :root{
+      --bg:#070b12;
+      --panel:#0f172a;
+      --panel2:#0b1223;
+      --line:#1f2a3a;
+      --text:#e6edf7;
+      --muted:#9bb0c9;
+      --accent:#60a5fa;
+      --good:#34d399;
+      --bad:#fb7185;
+      --warn:#fbbf24;
+      --shadow: 0 18px 50px rgba(0,0,0,.45);
+      --radius: 18px;
+      --font: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Sans";
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; font-family:var(--font); color:var(--text);
+      background:
+        radial-gradient(900px 600px at 15% -10%, rgba(96,165,250,.22), transparent 55%),
+        radial-gradient(800px 600px at 105% 10%, rgba(52,211,153,.14), transparent 55%),
+        radial-gradient(900px 700px at 20% 120%, rgba(251,113,133,.12), transparent 60%),
+        var(--bg);
+    }
+    a{color:inherit}
+    header{
+      position:sticky; top:0; z-index:20;
+      backdrop-filter: blur(12px);
+      background: rgba(7,11,18,.62);
+      border-bottom: 1px solid rgba(31,42,58,.75);
+    }
+    .wrap{max-width:1320px; margin:0 auto; padding:16px;}
+    .top{
+      display:flex; gap:12px; align-items:center; justify-content:space-between; flex-wrap:wrap;
+    }
+    .brand{display:flex; gap:12px; align-items:center}
+    .logo{
+      width:44px; height:44px; border-radius:16px;
+      background: linear-gradient(135deg, rgba(96,165,250,1), rgba(52,211,153,1));
+      box-shadow: 0 16px 28px rgba(96,165,250,.12);
+    }
+    h1{margin:0; font-size:16px; letter-spacing:.2px}
+    .sub{margin-top:2px; font-size:12px; color:var(--muted)}
+    .header-right{display:flex; gap:10px; flex-wrap:wrap; align-items:center}
+    button, select, input{
+      border:1px solid rgba(31,42,58,.9);
+      background: rgba(15,23,42,.78);
+      color:var(--text);
+      padding:10px 12px;
+      border-radius:12px;
+      font-weight:800;
+      outline:none;
+    }
+    button{cursor:pointer}
+    button.primary{
+      border-color: rgba(96,165,250,.55);
+      background: linear-gradient(180deg, rgba(96,165,250,.22), rgba(15,23,42,.78));
+    }
+    button.ghost{background: rgba(15,23,42,.55)}
+    button.danger{
+      border-color: rgba(251,113,133,.55);
+      background: linear-gradient(180deg, rgba(251,113,133,.16), rgba(15,23,42,.78));
+    }
+    button:active{transform: translateY(1px)}
+    .tabs{
+      margin-top:12px;
+      display:flex; gap:8px; flex-wrap:wrap;
+    }
+    .tab{
+      padding:9px 12px;
+      border-radius:999px;
+      font-size:12px;
+      color:#cfe0fb;
+      border:1px solid rgba(31,42,58,.85);
+      background: rgba(15,23,42,.55);
+      cursor:pointer;
+      user-select:none;
+      font-weight:900;
+    }
+    .tab.active{
+      border-color: rgba(96,165,250,.7);
+      background: rgba(96,165,250,.12);
+    }
+
+    main{max-width:1320px; margin:0 auto; padding:16px;}
+    .grid{
+      display:grid; gap:16px;
+      grid-template-columns: 460px 1fr;
+      align-items:start;
+    }
+    @media (max-width: 1020px){
+      .grid{grid-template-columns: 1fr;}
+    }
+
+    .card{
+      background: rgba(15,23,42,.78);
+      border:1px solid rgba(31,42,58,.85);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding:14px;
+    }
+    .card h2{
+      margin:0 0 10px 0;
+      font-size:13px; color:#cfe0fb; letter-spacing:.3px;
+      display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;
+      font-weight:950;
+    }
+    .hint{font-size:12px; color:var(--muted); font-weight:800}
+    .row{display:grid; grid-template-columns: 1fr 1fr; gap:10px}
+    .row3{display:grid; grid-template-columns: 1fr 1fr 1fr; gap:10px}
+    .full{grid-column: 1 / -1}
+    label{display:block; margin:0 0 6px 2px; font-size:12px; color:var(--muted); font-weight:800}
+    input, select{
+      width:100%;
+      padding:11px 12px;
+      border-radius:12px;
+      background: rgba(7,11,18,.30);
+      font-weight:850;
+    }
+    textarea{
+      width:100%;
+      min-height:96px;
+      padding:11px 12px;
+      border-radius:12px;
+      border:1px solid rgba(31,42,58,.9);
+      background: rgba(7,11,18,.30);
+      color:var(--text);
+      outline:none;
+      resize:vertical;
+      font-family:var(--font);
+      font-weight:750;
+    }
+
+    .chips{display:flex; gap:8px; flex-wrap:wrap; margin-top:10px}
+    .chip{
+      padding:8px 10px;
+      border-radius:999px;
+      font-size:12px;
+      border:1px solid rgba(31,42,58,.85);
+      background: rgba(7,11,18,.28);
+      color:#cfe0fb;
+      font-weight:950;
+    }
+    .chip.good{border-color: rgba(52,211,153,.45); color: var(--good)}
+    .chip.bad{border-color: rgba(251,113,133,.45); color: var(--bad)}
+    .chip.warn{border-color: rgba(251,191,36,.55); color: var(--warn)}
+    .chip.accent{border-color: rgba(96,165,250,.55); color: var(--accent)}
+
+    .kpis{
+      display:grid; gap:10px;
+      grid-template-columns: repeat(4, 1fr);
+    }
+    @media (max-width: 1020px){
+      .kpis{grid-template-columns: repeat(2, 1fr);}
+    }
+    .kpi{
+      padding:12px; border-radius:16px;
+      background: rgba(7,11,18,.28);
+      border:1px solid rgba(31,42,58,.85);
+    }
+    .kpi .t{font-size:12px; color:var(--muted); font-weight:900}
+    .kpi .v{font-size:18px; font-weight:1000; margin-top:6px}
+    .v.good{color:var(--good)}
+    .v.bad{color:var(--bad)}
+    .v.accent{color:var(--accent)}
+    .v.warn{color:var(--warn)}
+
+    .checkgrid{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:8px 10px;
+      margin-top:8px;
+    }
+    .check{
+      display:flex; gap:10px; align-items:flex-start;
+      padding:10px;
+      border:1px solid rgba(31,42,58,.75);
+      border-radius:14px;
+      background: rgba(7,11,18,.26);
+    }
+    .check input{width:auto; margin-top:2px}
+    .check .ctitle{font-weight:1000; font-size:12px}
+    .check .csub{font-size:11px; color:var(--muted); margin-top:3px; font-weight:800}
+
+    .tablebar{
+      display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;
+      margin-bottom:10px;
+    }
+    .tablebar .left{display:flex; gap:10px; flex-wrap:wrap; align-items:center}
+    .tablebar .right{display:flex; gap:10px; flex-wrap:wrap; align-items:center}
+    .search{min-width:240px}
+    .mono{font-family:var(--mono)}
+    table{
+      width:100%;
+      border-collapse:collapse;
+      border-radius:16px;
+      overflow:hidden;
+      border:1px solid rgba(31,42,58,.85);
+      background: rgba(7,11,18,.22);
+    }
+    thead th{
+      text-align:left;
+      font-size:12px; color:#cfe0fb;
+      padding:10px;
+      border-bottom:1px solid rgba(31,42,58,.85);
+      background: rgba(15,23,42,.92);
+      position:sticky; top:0;
+      font-weight:950;
+    }
+    tbody td{
+      padding:10px;
+      border-bottom:1px solid rgba(31,42,58,.55);
+      font-size:12.5px;
+      color:#e6edf7;
+      vertical-align:top;
+      font-weight:800;
+    }
+    tbody tr:hover{background: rgba(96,165,250,.06)}
+    .pill{
+      display:inline-block;
+      padding:5px 9px;
+      border-radius:999px;
+      font-size:11px;
+      font-weight:1000;
+      border:1px solid rgba(31,42,58,.85);
+      background: rgba(15,23,42,.55);
+    }
+    .pill.buy{border-color: rgba(52,211,153,.45); color: var(--good)}
+    .pill.sell{border-color: rgba(251,113,133,.50); color: var(--bad)}
+    .pill.win{border-color: rgba(52,211,153,.45); color: var(--good)}
+    .pill.loss{border-color: rgba(251,113,133,.50); color: var(--bad)}
+    .pill.be{border-color: rgba(251,191,36,.55); color: var(--warn)}
+    .pill.gradeA{border-color: rgba(52,211,153,.45); color: var(--good)}
+    .pill.gradeB{border-color: rgba(96,165,250,.55); color: var(--accent)}
+    .pill.gradeC{border-color: rgba(251,191,36,.55); color: var(--warn)}
+    .btn-sm{
+      padding:7px 10px;
+      border-radius:10px;
+      font-size:12px;
+      background: rgba(15,23,42,.72);
+      font-weight:950;
+    }
+    .preview{
+      display:flex; gap:10px; align-items:center; flex-wrap:wrap;
+      padding:10px;
+      border-radius:16px;
+      border:1px solid rgba(31,42,58,.85);
+      background: rgba(7,11,18,.25);
+      margin-top:10px;
+    }
+    .thumb{
+      width:92px; height:56px; border-radius:12px;
+      object-fit:cover;
+      border:1px solid rgba(31,42,58,.85);
+      background: rgba(15,23,42,.55);
+    }
+    .muted{color:var(--muted); font-weight:850}
+    .section{display:none}
+    .section.active{display:block}
+    .twoCol{
+      display:grid; gap:16px;
+      grid-template-columns: 1.2fr .8fr;
+      align-items:start;
+    }
+    @media (max-width: 1020px){
+      .twoCol{grid-template-columns: 1fr;}
+    }
+    .tvbox{
+      border-radius:18px;
+      overflow:hidden;
+      border:1px solid rgba(31,42,58,.85);
+      background: rgba(7,11,18,.25);
+    }
+    .footerNote{margin-top:10px; font-size:12px; color:var(--muted); font-weight:900}
+
+    /* Charts */
+    .chartWrap{
+      border-radius:18px;
+      overflow:hidden;
+      border:1px solid rgba(31,42,58,.85);
+      background: rgba(7,11,18,.22);
+      padding:12px;
+    }
+    canvas{
+      width:100%;
+      height:420px;
+      display:block;
+    }
+    @media (max-width: 1020px){
+      canvas{height:360px;}
+    }
+  </style>
+</head>
+
+<body>
+<header>
+  <div class="wrap">
+    <div class="top">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <h1>Duo Trading Journal Pro (Lifetime)</h1>
+          <div class="sub">A+ checklist • Risk • Analytics • Equity curve • TradingView</div>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <button class="primary" id="btnExportCSV">Export CSV</button>
+        <button class="ghost" id="btnBackupJSON">Backup JSON</button>
+        <button class="ghost" id="btnImportJSON">Import JSON</button>
+        <input id="fileImport" type="file" accept="application/json" hidden/>
+        <button class="danger" id="btnReset">Reset All</button>
+      </div>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="Sections">
+      <div class="tab active" data-tab="journal">Journal</div>
+      <div class="tab" data-tab="analytics">Analytics</div>
+      <div class="tab" data-tab="chart">TradingView</div>
+      <div class="tab" data-tab="settings">Settings</div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- JOURNAL -->
+  <section class="section active" id="sec-journal">
+    <div class="grid">
+      <!-- LEFT -->
+      <div>
+        <div class="card">
+          <h2>
+            Add / Edit Trade
+            <span class="hint" id="editHint">Mode: Add</span>
+          </h2>
+
+          <div class="row">
+            <div>
+              <label>Trader</label>
+              <select id="trader">
+                <option value="Me">Me</option>
+                <option value="Bro">Bro</option>
+              </select>
+            </div>
+            <div>
+              <label>Date & time</label>
+              <input id="date" type="datetime-local"/>
+            </div>
+          </div>
+
+          <div class="row">
+            <div>
+              <label>Symbol (Forex)</label>
+              <input id="symbol" placeholder="e.g., EURUSD / GBPUSD / USDCAD"/>
+            </div>
+            <div>
+              <label>Session</label>
+              <select id="session">
+                <option>Asia</option>
+                <option>London</option>
+                <option>New York</option>
+                <option>Overlap</option>
+                <option>Other</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="row3">
+            <div>
+              <label>Direction</label>
+              <select id="direction">
+                <option value="BUY">BUY</option>
+                <option value="SELL">SELL</option>
+              </select>
+            </div>
+            <div>
+              <label>HTF Bias</label>
+              <select id="bias">
+                <option>Bullish</option>
+                <option>Bearish</option>
+                <option>Neutral</option>
+              </select>
+            </div>
+            <div>
+              <label>Setup / Model</label>
+              <input id="setup" placeholder="e.g., MSS + FVG, OB, Break+Retest"/>
+            </div>
+          </div>
+
+          <div class="row3">
+            <div>
+              <label>Entry</label>
+              <input id="entry" type="number" step="0.00001" placeholder="0.00000"/>
+            </div>
+            <div>
+              <label>Stop Loss</label>
+              <input id="sl" type="number" step="0.00001" placeholder="0.00000"/>
+            </div>
+            <div>
+              <label>Take Profit</label>
+              <input id="tp" type="number" step="0.00001" placeholder="0.00000"/>
+            </div>
+          </div>
+
+          <div class="row3">
+            <div>
+              <label>Risk %</label>
+              <input id="riskPct" type="number" step="0.01" placeholder="e.g., 1"/>
+            </div>
+            <div>
+              <label>Result</label>
+              <select id="result">
+                <option value="WIN">WIN</option>
+                <option value="LOSS">LOSS</option>
+                <option value="BE">BE</option>
+              </select>
+            </div>
+            <div>
+              <label>R (auto)</label>
+              <input id="rMult" type="number" step="0.01" placeholder="auto" disabled/>
+            </div>
+          </div>
+
+          <div class="row full">
+            <div class="full">
+              <label>Notes</label>
+              <textarea id="notes" placeholder="What you saw + why you entered + emotions + mistakes + rules followed..."></textarea>
+            </div>
+          </div>
+
+          <div style="margin-top:12px">
+            <h2 style="margin:0 0 8px 0">A+ Checklist (auto grade)</h2>
+            <div class="checkgrid" id="checkGrid"></div>
+            <div class="chips">
+              <span class="chip accent" id="chipScore">Score: —</span>
+              <span class="chip" id="chipGrade">Grade: —</span>
+              <span class="chip" id="chipGuard">Risk Guard: —</span>
+            </div>
+          </div>
+
+          <div style="margin-top:12px">
+            <label>Attach chart screenshot (optional) — saved locally</label>
+            <input id="shot" type="file" accept="image/*"/>
+            <div id="shotPreview" class="preview" style="display:none">
+              <img id="shotImg" class="thumb" alt="Screenshot"/>
+              <div class="muted" id="shotText"></div>
+              <button class="btn-sm danger" id="btnRemoveShot">Remove</button>
+            </div>
+          </div>
+
+          <div class="chips" style="margin-top:12px">
+            <span class="chip" id="chipRR">RR: —</span>
+            <span class="chip" id="chipStop">Stop: —</span>
+            <span class="chip good" id="chipLots">Lots: —</span>
+          </div>
+
+          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;">
+            <button class="primary" id="btnSave">Save Trade</button>
+            <button class="ghost" id="btnClear">Clear</button>
+            <button class="ghost" id="btnDuplicate" disabled>Duplicate</button>
+            <button class="danger" id="btnCancelEdit" style="display:none;">Cancel Edit</button>
+          </div>
+
+          <div class="footerNote">
+            Everything saves in this browser. Use JSON Backup for lifetime safety.
+          </div>
+        </div>
+
+        <!-- RISK CALC -->
+        <div class="card" style="margin-top:16px">
+          <h2>
+            Risk Calculator (Forex)
+            <span class="hint">Fast + consistent for daily journaling</span>
+          </h2>
+
+          <div class="row3">
+            <div>
+              <label>Account Balance ($)</label>
+              <input id="bal" type="number" step="0.01" placeholder="e.g., 235"/>
+            </div>
+            <div>
+              <label>Pair type</label>
+              <select id="pairType">
+                <option value="nonjpy">Non-JPY (EURUSD/GBPUSD/USDCAD)</option>
+                <option value="jpy">JPY pair (USDJPY/GBPJPY)</option>
+              </select>
+            </div>
+            <div>
+              <label>Max risk/trade % (guard)</label>
+              <input id="guardMaxRisk" type="number" step="0.1" placeholder="e.g., 1"/>
+            </div>
+          </div>
+
+          <div class="row3">
+            <div>
+              <label>Entry</label>
+              <input id="rcEntry" type="number" step="0.00001" placeholder="0.00000"/>
+            </div>
+            <div>
+              <label>Stop Loss</label>
+              <input id="rcSL" type="number" step="0.00001" placeholder="0.00000"/>
+            </div>
+            <div>
+              <label>Take Profit</label>
+              <input id="rcTP" type="number" step="0.00001" placeholder="0.00000"/>
+            </div>
+          </div>
+
+          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;">
+            <button class="primary" id="btnCalc">Calculate</button>
+            <button class="ghost" id="btnCopyCalc">Copy → Trade Form</button>
+          </div>
+
+          <div class="kpis" style="margin-top:12px">
+            <div class="kpi">
+              <div class="t">Risk $</div>
+              <div class="v accent" id="outRiskMoney">—</div>
+            </div>
+            <div class="kpi">
+              <div class="t">Stop (pips)</div>
+              <div class="v" id="outStopPips">—</div>
+            </div>
+            <div class="kpi">
+              <div class="t">Lot size</div>
+              <div class="v good" id="outLots">—</div>
+            </div>
+            <div class="kpi">
+              <div class="t">RR / TP Profit</div>
+              <div class="v" id="outRRProfit">—</div>
+            </div>
+          </div>
+
+          <div class="footerNote">
+            Pip value model: Non-JPY ≈ $10/pip per 1.00 lot, JPY ≈ $9.1/pip (approx).
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT -->
+      <div class="card">
+        <h2>Trades</h2>
+
+        <div class="kpis" style="margin-bottom:12px">
+          <div class="kpi">
+            <div class="t">Total trades</div>
+            <div class="v accent" id="kTotal">0</div>
+          </div>
+          <div class="kpi">
+            <div class="t">Win rate</div>
+            <div class="v good" id="kWinRate">0%</div>
+          </div>
+          <div class="kpi">
+            <div class="t">Net R</div>
+            <div class="v" id="kNetR">0.00R</div>
+          </div>
+          <div class="kpi">
+            <div class="t">Avg R / trade</div>
+            <div class="v" id="kAvgR">0.00R</div>
+          </div>
+        </div>
+
+        <div class="tablebar">
+          <div class="left">
+            <select id="fTrader">
+              <option value="ALL">All traders</option>
+              <option value="Me">Me</option>
+              <option value="Bro">Bro</option>
+            </select>
+            <select id="fResult">
+              <option value="ALL">All results</option>
+              <option value="WIN">WIN</option>
+              <option value="LOSS">LOSS</option>
+              <option value="BE">BE</option>
+            </select>
+            <select id="fGrade">
+              <option value="ALL">All grades</option>
+              <option value="A+">A+</option>
+              <option value="A">A</option>
+              <option value="B">B</option>
+              <option value="C">C</option>
+            </select>
+            <input class="search" id="search" placeholder="Search symbol/setup/notes…"/>
+          </div>
+          <div class="right">
+            <select id="sort">
+              <option value="newest">Newest</option>
+              <option value="oldest">Oldest</option>
+              <option value="bestR">Best R</option>
+              <option value="worstR">Worst R</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="overflow:auto; border-radius:16px;">
+          <table>
+            <thead>
+              <tr>
+                <th style="min-width:150px">Date</th>
+                <th>Trader</th>
+                <th>Symbol</th>
+                <th>Dir</th>
+                <th>Session</th>
+                <th>Setup</th>
+                <th>Grade</th>
+                <th>Result</th>
+                <th class="mono">R</th>
+                <th style="min-width:220px">Notes</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="tbody"></tbody>
+          </table>
+        </div>
+
+        <div class="footerNote">
+          Pro tip: your best edge shows up in Analytics → Equity/Drawdown/Expectancy.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ANALYTICS -->
+  <section class="section" id="sec-analytics">
+    <div class="twoCol">
+      <div class="card">
+        <h2>
+          Equity Curve & Drawdown (R)
+          <span class="hint">Most important “pro” view</span>
+        </h2>
+
+        <div class="tablebar">
+          <div class="left">
+            <select id="aTrader">
+              <option value="ALL">All traders</option>
+              <option value="Me">Me</option>
+              <option value="Bro">Bro</option>
+            </select>
+            <select id="aRange">
+              <option value="ALL">All time</option>
+              <option value="30">Last 30 days</option>
+              <option value="90">Last 90 days</option>
+              <option value="365">Last 365 days</option>
+            </select>
+            <select id="chartMode">
+              <option value="equity">Equity (Cum R)</option>
+              <option value="drawdown">Drawdown</option>
+            </select>
+          </div>
+          <div class="right">
+            <span class="chip accent" id="aTrades">Trades: —</span>
+            <span class="chip" id="aNetR">Net R: —</span>
+            <span class="chip" id="aWin">Win: —</span>
+          </div>
+        </div>
+
+        <div class="kpis" style="margin-bottom:12px">
+          <div class="kpi">
+            <div class="t">Expectancy</div>
+            <div class="v accent" id="kExpectancy">0.00R</div>
+          </div>
+          <div class="kpi">
+            <div class="t">Avg Win R</div>
+            <div class="v good" id="kAvgWin">0.00R</div>
+          </div>
+          <div class="kpi">
+            <div class="t">Avg Loss R</div>
+            <div class="v bad" id="kAvgLoss">0.00R</div>
+          </div>
+          <div class="kpi">
+            <div class="t">Max Drawdown</div>
+            <div class="v warn" id="kMaxDD">0.00R</div>
+          </div>
+        </div>
+
+        <div class="chartWrap">
+          <canvas id="equityCanvas" width="1200" height="500"></canvas>
+        </div>
+
+        <div class="footerNote">
+          Expectancy shows your long-term edge. Drawdown shows risk & discipline.
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Performance Tables <span class="hint">Setup / Session / Trader</span></h2>
+
+        <div style="overflow:auto; border-radius:16px; margin-bottom:14px;">
+          <table id="tblSetup">
+            <thead>
+              <tr>
+                <th>Setup</th>
+                <th>Trades</th>
+                <th>Win%</th>
+                <th class="mono">Net R</th>
+                <th class="mono">Avg R</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+
+        <div style="overflow:auto; border-radius:16px; margin-bottom:14px;">
+          <table id="tblSession">
+            <thead>
+              <tr>
+                <th>Session</th>
+                <th>Trades</th>
+                <th>Win%</th>
+                <th class="mono">Net R</th>
+                <th class="mono">Avg R</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+
+        <div style="overflow:auto; border-radius:16px;">
+          <table id="tblTrader">
+            <thead>
+              <tr>
+                <th>Trader</th>
+                <th>Trades</th>
+                <th>Win%</th>
+                <th class="mono">Net R</th>
+                <th class="mono">Avg R</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+
+        <div class="footerNote">
+          Keep only the setups that show strong Avg R + stable win%.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRADINGVIEW -->
+  <section class="section" id="sec-chart">
+    <div class="card">
+      <h2>
+        TradingView (Bigger)
+        <span class="hint">Loads your trade symbol fast</span>
+      </h2>
+
+      <div class="row3">
+        <div>
+          <label>Symbol</label>
+          <input id="tvSymbol" placeholder="e.g., OANDA:EURUSD / FX:GBPUSD"/>
+        </div>
+        <div>
+          <label>Interval</label>
+          <select id="tvInterval">
+            <option value="1">1m</option>
+            <option value="5">5m</option>
+            <option value="15">15m</option>
+            <option value="60">1h</option>
+            <option value="240">4h</option>
+            <option value="D">1D</option>
+          </select>
+        </div>
+        <div>
+          <label>Theme</label>
+          <select id="tvTheme">
+            <option value="dark">Dark</option>
+            <option value="light">Light</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;">
+        <button class="primary" id="btnLoadTV">Load Chart</button>
+        <button class="ghost" id="btnUseLastTrade">Use Last Trade Symbol</button>
+      </div>
+
+      <div class="tvbox" style="margin-top:12px;">
+        <div id="tvContainer" style="min-height:820px;"></div>
+      </div>
+
+      <div class="footerNote">
+        If your broker uses different symbol format, try: <span class="mono">OANDA:EURUSD</span> or <span class="mono">FX:EURUSD</span>.
+      </div>
+    </div>
+  </section>
+
+  <!-- SETTINGS -->
+  <section class="section" id="sec-settings">
+    <div class="card">
+      <h2>Settings <span class="hint">Lifetime rules + defaults</span></h2>
+
+      <div class="row3">
+        <div>
+          <label>Default trader</label>
+          <select id="setDefaultTrader">
+            <option value="Me">Me</option>
+            <option value="Bro">Bro</option>
+          </select>
+        </div>
+        <div>
+          <label>Default risk %</label>
+          <input id="setDefaultRisk" type="number" step="0.01" placeholder="e.g., 1"/>
+        </div>
+        <div>
+          <label>Daily max loss (R) — warning</label>
+          <input id="setDailyMaxR" type="number" step="0.1" placeholder="e.g., 2"/>
+        </div>
+      </div>
+
+      <div class="row3">
+        <div>
+          <label>Weekly max loss (R) — warning</label>
+          <input id="setWeeklyMaxR" type="number" step="0.1" placeholder="e.g., 5"/>
+        </div>
+        <div>
+          <label>Stop after N losses/day — warning</label>
+          <input id="setLossStop" type="number" step="1" placeholder="e.g., 2"/>
+        </div>
+        <div>
+          <label>Default TradingView prefix</label>
+          <select id="setTVPrefix">
+            <option value="OANDA:">OANDA:</option>
+            <option value="FX:">FX:</option>
+            <option value="">(none)</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;">
+        <button class="primary" id="btnSaveSettings">Save Settings</button>
+        <button class="ghost" id="btnApplySettings">Apply Defaults to Form</button>
+      </div>
+
+      <div class="footerNote">
+        These settings are saved locally. Backup JSON includes everything.
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+/* =========================
+   Storage Keys
+========================= */
+const LS_TRADES = "duo_trading_journal_pro_trades_v2";
+const LS_SETTINGS = "duo_trading_journal_pro_settings_v2";
+
+/* =========================
+   Helpers
+========================= */
+const el = (id) => document.getElementById(id);
+const nowLocalInputValue = () => {
+  const d = new Date();
+  const pad = n => String(n).padStart(2,"0");
+  return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+};
+const num = (v) => {
+  const n = Number(v);
+  return Number.isFinite(n) ? n : null;
+};
+const escapeHtml = (s) => String(s ?? "")
+  .replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;")
+  .replaceAll('"',"&quot;").replaceAll("'","&#039;");
+
+function saveJSON(key, data){ localStorage.setItem(key, JSON.stringify(data)); }
+function loadJSON(key, fallback){
+  try{
+    const raw = localStorage.getItem(key);
+    return raw ? JSON.parse(raw) : fallback;
+  }catch(e){ return fallback; }
+}
+function csvCell(v){
+  if(v == null) return "";
+  const s = String(v).replaceAll('"','""');
+  return `"${s}"`;
+}
+function formatDate(dtLocal){ return (dtLocal || "").replace("T"," "); }
+
+/* =========================
+   Checklist Definition
+========================= */
+const CHECKS = [
+  { id:"htf", title:"HTF aligned", sub:"Direction matches bias" },
+  { id:"liquidity", title:"Liquidity taken", sub:"Sweep/stop-hunt happened" },
+  { id:"mss", title:"MSS confirmed", sub:"Structure shift confirmation" },
+  { id:"poi", title:"POI entry", sub:"OB/FVG/Breaker/Zone" },
+  { id:"confluence", title:"Confluence", sub:"2+ confirmations" },
+  { id:"news", title:"No high-impact news", sub:"Tick if safe" },
+  { id:"rules", title:"Followed rules", sub:"No revenge / no overtrade" },
+  { id:"patience", title:"Waited for close", sub:"No early entry" },
+];
+
+/* =========================
+   Grade Logic
+========================= */
+function calcGrade(score){
+  if(score >= 8) return "A+";
+  if(score >= 6) return "A";
+  if(score >= 4) return "B";
+  return "C";
+}
+function gradeClass(g){
+  if(g === "A+" || g === "A") return "gradeA";
+  if(g === "B") return "gradeB";
+  return "gradeC";
+}
+
+/* =========================
+   Forex Risk / RR
+========================= */
+function pipSize(pairType){ return pairType === "jpy" ? 0.01 : 0.0001; }
+function pipValuePerLotUSD(pairType){ return pairType === "jpy" ? 9.1 : 10.0; }
+function stopPips(pairType, entry, sl){
+  if(entry == null || sl == null) return null;
+  return Math.abs(entry - sl) / pipSize(pairType);
+}
+function rrFromPrices(entry, sl, tp){
+  if(entry == null || sl == null || tp == null) return null;
+  const risk = Math.abs(entry - sl);
+  const reward = Math.abs(tp - entry);
+  if(risk === 0) return null;
+  return reward / risk;
+}
+
+/* =========================
+   State
+========================= */
+let trades = loadJSON(LS_TRADES, []);
+let settings = loadJSON(LS_SETTINGS, {
+  defaultTrader: "Me",
+  defaultRisk: 1,
+  dailyMaxR: 2,
+  weeklyMaxR: 5,
+  lossStop: 2,
+  tvPrefix: "OANDA:"
+});
+let editId = null;
+let attachedShotDataUrl = null;
+
+/* =========================
+   DOM refs
+========================= */
+const tabs = [...document.querySelectorAll(".tab")];
+const sections = {
+  journal: el("sec-journal"),
+  analytics: el("sec-analytics"),
+  chart: el("sec-chart"),
+  settings: el("sec-settings"),
+};
+
+const form = {
+  trader: el("trader"),
+  date: el("date"),
+  symbol: el("symbol"),
+  session: el("session"),
+  direction: el("direction"),
+  bias: el("bias"),
+  setup: el("setup"),
+  entry: el("entry"),
+  sl: el("sl"),
+  tp: el("tp"),
+  riskPct: el("riskPct"),
+  result: el("result"),
+  rMult: el("rMult"),
+  notes: el("notes"),
+};
+
+const ui = {
+  editHint: el("editHint"),
+  btnSave: el("btnSave"),
+  btnClear: el("btnClear"),
+  btnDuplicate: el("btnDuplicate"),
+  btnCancelEdit: el("btnCancelEdit"),
+
+  checkGrid: el("checkGrid"),
+  chipScore: el("chipScore"),
+  chipGrade: el("chipGrade"),
+  chipGuard: el("chipGuard"),
+
+  chipRR: el("chipRR"),
+  chipStop: el("chipStop"),
+  chipLots: el("chipLots"),
+
+  shot: el("shot"),
+  shotPreview: el("shotPreview"),
+  shotImg: el("shotImg"),
+  shotText: el("shotText"),
+  btnRemoveShot: el("btnRemoveShot"),
+
+  fTrader: el("fTrader"),
+  fResult: el("fResult"),
+  fGrade: el("fGrade"),
+  search: el("search"),
+  sort: el("sort"),
+  tbody: el("tbody"),
+
+  kTotal: el("kTotal"),
+  kWinRate: el("kWinRate"),
+  kNetR: el("kNetR"),
+  kAvgR: el("kAvgR"),
+
+  // analytics controls
+  aTrader: el("aTrader"),
+  aRange: el("aRange"),
+  chartMode: el("chartMode"),
+  aTrades: el("aTrades"),
+  aNetR: el("aNetR"),
+  aWin: el("aWin"),
+
+  // expectancy KPIs
+  kExpectancy: el("kExpectancy"),
+  kAvgWin: el("kAvgWin"),
+  kAvgLoss: el("kAvgLoss"),
+  kMaxDD: el("kMaxDD"),
+
+  equityCanvas: el("equityCanvas"),
+
+  tblSetup: document.querySelector("#tblSetup tbody"),
+  tblSession: document.querySelector("#tblSession tbody"),
+  tblTrader: document.querySelector("#tblTrader tbody"),
+
+  // TradingView
+  tvSymbol: el("tvSymbol"),
+  tvInterval: el("tvInterval"),
+  tvTheme: el("tvTheme"),
+  tvContainer: el("tvContainer"),
+  btnLoadTV: el("btnLoadTV"),
+  btnUseLastTrade: el("btnUseLastTrade"),
+
+  // header buttons
+  btnExportCSV: el("btnExportCSV"),
+  btnBackupJSON: el("btnBackupJSON"),
+  btnImportJSON: el("btnImportJSON"),
+  fileImport: el("fileImport"),
+  btnReset: el("btnReset"),
+
+  // risk calculator
+  bal: el("bal"),
+  pairType: el("pairType"),
+  guardMaxRisk: el("guardMaxRisk"),
+  rcEntry: el("rcEntry"),
+  rcSL: el("rcSL"),
+  rcTP: el("rcTP"),
+  btnCalc: el("btnCalc"),
+  btnCopyCalc: el("btnCopyCalc"),
+  outRiskMoney: el("outRiskMoney"),
+  outStopPips: el("outStopPips"),
+  outLots: el("outLots"),
+  outRRProfit: el("outRRProfit"),
+
+  // settings
+  setDefaultTrader: el("setDefaultTrader"),
+  setDefaultRisk: el("setDefaultRisk"),
+  setDailyMaxR: el("setDailyMaxR"),
+  setWeeklyMaxR: el("setWeeklyMaxR"),
+  setLossStop: el("setLossStop"),
+  setTVPrefix: el("setTVPrefix"),
+  btnSaveSettings: el("btnSaveSettings"),
+  btnApplySettings: el("btnApplySettings"),
+};
+
+/* =========================
+   Tabs
+========================= */
+function setTab(name){
+  tabs.forEach(t => t.classList.toggle("active", t.dataset.tab === name));
+  Object.entries(sections).forEach(([k,sec]) => sec.classList.toggle("active", k === name));
+
+  if(name === "analytics") renderAnalytics();
+  if(name === "chart") ensureTVLoaded();
+  if(name === "settings") renderSettings();
+}
+tabs.forEach(t => t.addEventListener("click", () => setTab(t.dataset.tab)));
+
+/* =========================
+   Checklist UI + grade
+========================= */
+let checkState = {};
+
+function initChecklist(){
+  ui.checkGrid.innerHTML = "";
+  checkState = {};
+  for(const c of CHECKS){
+    checkState[c.id] = false;
+    const wrap = document.createElement("div");
+    wrap.className = "check";
+    wrap.innerHTML = `
+      <input type="checkbox" id="chk_${c.id}"/>
+      <div>
+        <div class="ctitle">${escapeHtml(c.title)}</div>
+        <div class="csub">${escapeHtml(c.sub)}</div>
+      </div>
+    `;
+    ui.checkGrid.appendChild(wrap);
+    const checkbox = wrap.querySelector(`#chk_${c.id}`);
+    checkbox.addEventListener("change", () => {
+      checkState[c.id] = checkbox.checked;
+      updateGradeUI();
+      updateGuardUI();
+    });
+  }
+}
+function checklistScore(){ return Object.values(checkState).filter(Boolean).length; }
+function updateGradeUI(){
+  const s = checklistScore();
+  const g = calcGrade(s);
+  ui.chipScore.textContent = `Score: ${s}/8`;
+  ui.chipGrade.textContent = `Grade: ${g}`;
+  ui.chipGrade.className = `chip ${g==="A+"||g==="A"?"good":(g==="B"?"accent":"warn")}`;
+}
+
+/* =========================
+   Risk guard warnings
+========================= */
+function tradesToday(trader){
+  const today = new Date();
+  const yyyy=today.getFullYear(), mm=today.getMonth(), dd=today.getDate();
+  return trades.filter(t=>{
+    if(trader && trader!=="ALL" && t.trader!==trader) return false;
+    const d = new Date(t.date);
+    return d.getFullYear()===yyyy && d.getMonth()===mm && d.getDate()===dd;
+  });
+}
+function tradesThisWeek(trader){
+  const now = new Date();
+  const day = now.getDay();
+  const diff = (day===0?6:day-1); // monday start
+  const start = new Date(now);
+  start.setHours(0,0,0,0);
+  start.setDate(now.getDate()-diff);
+  return trades.filter(t=>{
+    if(trader && trader!=="ALL" && t.trader!==trader) return false;
+    const d = new Date(t.date);
+    return d >= start && d <= now;
+  });
+}
+function updateGuardUI(){
+  const trader = form.trader.value;
+  const riskPct = num(form.riskPct.value);
+  const maxRisk = num(ui.guardMaxRisk.value) ?? settings.defaultRisk ?? 1;
+
+  const todays = tradesToday(trader);
+  const netRtoday = todays.reduce((s,t)=> s + (Number(t.r)||0), 0);
+  const lossesToday = todays.filter(t=>t.result==="LOSS").length;
+
+  const weeks = tradesThisWeek(trader);
+  const netRweek = weeks.reduce((s,t)=> s + (Number(t.r)||0), 0);
+
+  let warnings = [];
+  if(riskPct != null && riskPct > maxRisk) warnings.push(`Risk>${maxRisk}%`);
+  if(netRtoday <= -Math.abs(settings.dailyMaxR)) warnings.push(`Daily -${settings.dailyMaxR}R`);
+  if(netRweek <= -Math.abs(settings.weeklyMaxR)) warnings.push(`Weekly -${settings.weeklyMaxR}R`);
+  if(lossesToday >= Math.max(1, settings.lossStop)) warnings.push(`${settings.lossStop} losses`);
+
+  ui.chipGuard.textContent = warnings.length ? `Risk Guard: ⚠ ${warnings.join(" • ")}` : `Risk Guard: OK`;
+  ui.chipGuard.className = `chip ${warnings.length ? "bad" : "good"}`;
+}
+
+/* =========================
+   Live RR / lots chip calc
+========================= */
+function updateTradeChips(){
+  const pairType = ui.pairType.value || "nonjpy";
+  const entry = num(form.entry.value);
+  const sl = num(form.sl.value);
+  const tp = num(form.tp.value);
+  const bal = num(ui.bal.value);
+  const riskPct = num(form.riskPct.value);
+
+  const rr = rrFromPrices(entry, sl, tp);
+  ui.chipRR.textContent = `RR: ${rr ? rr.toFixed(2) : "—"}`;
+
+  const sp = stopPips(pairType, entry, sl);
+  ui.chipStop.textContent = `Stop: ${sp ? sp.toFixed(1) + " pips" : "—"}`;
+
+  let lots = null;
+  if(bal != null && riskPct != null && sp != null && sp>0){
+    const riskMoney = bal * (riskPct/100);
+    lots = riskMoney / (sp * pipValuePerLotUSD(pairType));
+  }
+  ui.chipLots.textContent = `Lots: ${lots ? lots.toFixed(3) : "—"}`;
+}
+
+/* =========================
+   Screenshot attach
+========================= */
+function clearScreenshot(){
+  attachedShotDataUrl = null;
+  ui.shot.value = "";
+  ui.shotPreview.style.display = "none";
+}
+ui.shot.addEventListener("change", (e)=>{
+  const file = e.target.files?.[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = () => {
+    attachedShotDataUrl = String(reader.result);
+    ui.shotImg.src = attachedShotDataUrl;
+    ui.shotText.textContent = `${file.name} • ${(file.size/1024).toFixed(0)} KB`;
+    ui.shotPreview.style.display = "flex";
+  };
+  reader.readAsDataURL(file);
+});
+ui.btnRemoveShot.addEventListener("click", clearScreenshot);
+
+/* =========================
+   Defaults / Settings
+========================= */
+function applyDefaultsToForm(){
+  form.trader.value = settings.defaultTrader || "Me";
+  form.riskPct.value = (settings.defaultRisk ?? 1);
+  ui.guardMaxRisk.value = (settings.defaultRisk ?? 1);
+  form.date.value = nowLocalInputValue();
+  updateGradeUI();
+  updateGuardUI();
+  updateTradeChips();
+}
+function renderSettings(){
+  ui.setDefaultTrader.value = settings.defaultTrader || "Me";
+  ui.setDefaultRisk.value = settings.defaultRisk ?? 1;
+  ui.setDailyMaxR.value = settings.dailyMaxR ?? 2;
+  ui.setWeeklyMaxR.value = settings.weeklyMaxR ?? 5;
+  ui.setLossStop.value = settings.lossStop ?? 2;
+  ui.setTVPrefix.value = settings.tvPrefix ?? "OANDA:";
+}
+ui.btnSaveSettings.addEventListener("click", ()=>{
+  settings = {
+    defaultTrader: ui.setDefaultTrader.value,
+    defaultRisk: num(ui.setDefaultRisk.value) ?? 1,
+    dailyMaxR: num(ui.setDailyMaxR.value) ?? 2,
+    weeklyMaxR: num(ui.setWeeklyMaxR.value) ?? 5,
+    lossStop: Math.max(1, Math.floor(num(ui.setLossStop.value) ?? 2)),
+    tvPrefix: ui.setTVPrefix.value
+  };
+  saveJSON(LS_SETTINGS, settings);
+  applyDefaultsToForm();
+  alert("Settings saved ✅");
+});
+ui.btnApplySettings.addEventListener("click", applyDefaultsToForm);
+
+/* =========================
+   Risk Calculator
+========================= */
+function calcRisk(){
+  const bal = num(ui.bal.value);
+  const entry = num(ui.rcEntry.value);
+  const sl = num(ui.rcSL.value);
+  const tp = num(ui.rcTP.value);
+  const type = ui.pairType.value;
+  const maxRisk = num(ui.guardMaxRisk.value) ?? (settings.defaultRisk ?? 1);
+
+  const riskPct = num(form.riskPct.value) ?? (settings.defaultRisk ?? 1);
+
+  if(bal == null || entry == null || sl == null){
+    alert("Fill Balance, Entry, SL.");
+    return null;
+  }
+  if(entry === sl){
+    alert("Entry and SL can’t be the same.");
+    return null;
+  }
+
+  const riskMoney = bal * (riskPct / 100);
+  const sp = stopPips(type, entry, sl);
+  const lots = riskMoney / (sp * pipValuePerLotUSD(type));
+
+  let rrText = "—";
+  if(tp != null && tp !== entry){
+    const rr = rrFromPrices(entry, sl, tp);
+    const rewardPips = Math.abs(tp - entry) / pipSize(type);
+    const profit = rewardPips * pipValuePerLotUSD(type) * lots;
+    rrText = `RR ${rr ? rr.toFixed(2) : "—"} • ~$${profit.toFixed(2)}`;
+  }
+
+  ui.outRiskMoney.textContent = `$${riskMoney.toFixed(2)}`;
+  ui.outStopPips.textContent = sp.toFixed(1);
+  ui.outLots.textContent = lots.toFixed(3);
+  ui.outRRProfit.textContent = rrText;
+
+  if(riskPct > maxRisk){
+    ui.outRiskMoney.textContent = `$${riskMoney.toFixed(2)} ⚠`;
+  }
+  return { riskMoney, sp, lots, rrText };
+}
+ui.btnCalc.addEventListener("click", ()=>{
+  calcRisk();
+  updateTradeChips();
+  updateGuardUI();
+});
+ui.btnCopyCalc.addEventListener("click", ()=>{
+  const res = calcRisk();
+  if(!res) return;
+
+  form.entry.value = ui.rcEntry.value;
+  form.sl.value = ui.rcSL.value;
+  form.tp.value = ui.rcTP.value;
+
+  const line = `Lot size (calc): ${res.lots.toFixed(3)} lots • Risk: $${res.riskMoney.toFixed(2)} • Stop: ${res.sp.toFixed(1)} pips`;
+  form.notes.value = (form.notes.value || "").trim();
+  form.notes.value = form.notes.value ? (line + "\n" + form.notes.value) : line;
+
+  updateTradeChips();
+  updateGuardUI();
+  alert("Copied to trade form ✅");
+});
+
+/* =========================
+   Auto R from RR + Result
+========================= */
+function autoRFromResult(){
+  const entry = num(form.entry.value);
+  const sl = num(form.sl.value);
+  const tp = num(form.tp.value);
+  const rr = rrFromPrices(entry, sl, tp);
+  const result = form.result.value;
+
+  let r = 0;
+  if(result === "WIN") r = rr ?? 1;
+  if(result === "LOSS") r = -1;
+  if(result === "BE") r = 0;
+
+  form.rMult.value = (Number.isFinite(r) ? r.toFixed(2) : "0.00");
+  return r;
+}
+
+/* =========================
+   Save / Edit / Duplicate
+========================= */
+function currentTradeObject(){
+  const score = checklistScore();
+  const grade = calcGrade(score);
+
+  return {
+    id: editId || crypto.randomUUID(),
+    trader: form.trader.value,
+    date: form.date.value || nowLocalInputValue(),
+    symbol: (form.symbol.value || "").trim().toUpperCase(),
+    session: form.session.value,
+    direction: form.direction.value,
+    bias: form.bias.value,
+    setup: (form.setup.value || "").trim(),
+    entry: num(form.entry.value),
+    sl: num(form.sl.value),
+    tp: num(form.tp.value),
+    riskPct: num(form.riskPct.value),
+    result: form.result.value,
+    r: autoRFromResult(),
+    checklist: { ...checkState },
+    score,
+    grade,
+    notes: (form.notes.value || "").trim(),
+    screenshot: attachedShotDataUrl,
+    createdAt: editId ? (trades.find(x=>x.id===editId)?.createdAt ?? Date.now()) : Date.now(),
+    updatedAt: Date.now()
+  };
+}
+function validateTrade(t){
+  if(!t.symbol){
+    alert("Add Symbol first (EURUSD/GBPUSD/USDCAD etc).");
+    return false;
+  }
+  return true;
+}
+function setEditMode(on){
+  if(on){
+    ui.editHint.textContent = "Mode: Edit";
+    ui.btnCancelEdit.style.display = "inline-block";
+    ui.btnDuplicate.disabled = false;
+  }else{
+    ui.editHint.textContent = "Mode: Add";
+    ui.btnCancelEdit.style.display = "none";
+    ui.btnDuplicate.disabled = true;
+  }
+}
+function clearForm(){
+  editId = null;
+  setEditMode(false);
+
+  form.date.value = nowLocalInputValue();
+  form.symbol.value = "";
+  form.setup.value = "";
+  form.entry.value = "";
+  form.sl.value = "";
+  form.tp.value = "";
+  form.result.value = "WIN";
+  form.bias.value = "Neutral";
+  form.direction.value = "BUY";
+  form.session.value = "Asia";
+  form.notes.value = "";
+  form.rMult.value = "";
+
+  for(const c of CHECKS){
+    checkState[c.id] = false;
+    const cb = el(`chk_${c.id}`);
+    if(cb) cb.checked = false;
+  }
+  clearScreenshot();
+  updateGradeUI();
+  updateGuardUI();
+  updateTradeChips();
+}
+ui.btnClear.addEventListener("click", clearForm);
+ui.btnCancelEdit.addEventListener("click", clearForm);
+ui.btnDuplicate.addEventListener("click", ()=>{
+  if(!editId){ alert("Open a trade in Edit mode first."); return; }
+  editId = null;
+  setEditMode(false);
+  form.date.value = nowLocalInputValue();
+  alert("Duplicated — now Save to create a new trade ✅");
+});
+ui.btnSave.addEventListener("click", ()=>{
+  const t = currentTradeObject();
+  if(!validateTrade(t)) return;
+
+  if(editId){
+    trades = trades.map(x => x.id === editId ? t : x);
+  }else{
+    trades.push(t);
+  }
+  saveJSON(LS_TRADES, trades);
+  clearForm();
+  renderTrades();
+});
+
+/* Live updates */
+["trader","riskPct","entry","sl","tp","result"].forEach(id=>{
+  el(id).addEventListener("input", ()=>{
+    autoRFromResult();
+    updateGradeUI();
+    updateGuardUI();
+    updateTradeChips();
+  });
+});
+["trader","riskPct"].forEach(id=> el(id).addEventListener("change", updateGuardUI));
+
+/* =========================
+   Filters + Sorting + Table
+========================= */
+function filteredTrades(){
+  let list = [...trades];
+
+  const ft = ui.fTrader.value;
+  const fr = ui.fResult.value;
+  const fg = ui.fGrade.value;
+  const q = (ui.search.value || "").trim().toLowerCase();
+
+  if(ft !== "ALL") list = list.filter(t => t.trader === ft);
+  if(fr !== "ALL") list = list.filter(t => t.result === fr);
+  if(fg !== "ALL") list = list.filter(t => t.grade === fg);
+
+  if(q){
+    list = list.filter(t =>
+      (t.symbol||"").toLowerCase().includes(q) ||
+      (t.setup||"").toLowerCase().includes(q) ||
+      (t.notes||"").toLowerCase().includes(q)
+    );
+  }
+
+  const s = ui.sort.value;
+  if(s === "newest") list.sort((a,b) => (b.createdAt||0) - (a.createdAt||0));
+  if(s === "oldest") list.sort((a,b) => (a.createdAt||0) - (b.createdAt||0));
+  if(s === "bestR") list.sort((a,b) => (b.r||0) - (a.r||0));
+  if(s === "worstR") list.sort((a,b) => (a.r||0) - (b.r||0));
+
+  return list;
+}
+function computeKPIs(list){
+  const total = list.length;
+  const wins = list.filter(t => t.result === "WIN").length;
+  const winRate = total ? (wins/total)*100 : 0;
+  const netR = list.reduce((sum,t)=> sum + (Number(t.r)||0), 0);
+  const avgR = total ? netR/total : 0;
+  return { total, wins, winRate, netR, avgR };
+}
+function renderTrades(){
+  const list = filteredTrades();
+  const k = computeKPIs(list);
+
+  ui.kTotal.textContent = k.total;
+  ui.kWinRate.textContent = `${k.winRate.toFixed(0)}%`;
+  ui.kNetR.textContent = `${k.netR.toFixed(2)}R`;
+  ui.kNetR.className = "v " + (k.netR >= 0 ? "good" : "bad");
+  ui.kAvgR.textContent = `${k.avgR.toFixed(2)}R`;
+  ui.kAvgR.className = "v " + (k.avgR >= 0 ? "good" : "bad");
+
+  ui.tbody.innerHTML = "";
+  for(const t of list){
+    const tr = document.createElement("tr");
+    const dirPill = `<span class="pill ${t.direction === "BUY" ? "buy" : "sell"}">${t.direction}</span>`;
+    let resClass = "be";
+    if(t.result === "WIN") resClass = "win";
+    if(t.result === "LOSS") resClass = "loss";
+    const resPill = `<span class="pill ${resClass}">${t.result}</span>`;
+    const gradePill = `<span class="pill ${gradeClass(t.grade)}">${t.grade || "—"}</span>`;
+
+    tr.innerHTML = `
+      <td class="mono">${formatDate(t.date)}</td>
+      <td>${escapeHtml(t.trader)}</td>
+      <td class="mono">${escapeHtml(t.symbol)}</td>
+      <td>${dirPill}</td>
+      <td>${escapeHtml(t.session)}</td>
+      <td>${escapeHtml(t.setup || "")}</td>
+      <td>${gradePill}</td>
+      <td>${resPill}</td>
+      <td class="mono">${Number(t.r||0).toFixed(2)}</td>
+      <td>${escapeHtml((t.notes||"").slice(0,160))}${(t.notes||"").length>160 ? "…" : ""}</td>
+      <td style="white-space:nowrap">
+        <button class="btn-sm" data-act="edit" data-id="${t.id}">Edit</button>
+        <button class="btn-sm" data-act="chart" data-id="${t.id}">Chart</button>
+        <button class="btn-sm danger" data-act="del" data-id="${t.id}">Del</button>
+      </td>
+    `;
+    ui.tbody.appendChild(tr);
+  }
+
+  ui.tbody.querySelectorAll("button[data-act]").forEach(btn=>{
+    const id = btn.getAttribute("data-id");
+    const act = btn.getAttribute("data-act");
+    btn.addEventListener("click", ()=>{
+      if(act === "del") deleteTrade(id);
+      if(act === "edit") loadTradeForEdit(id);
+      if(act === "chart") openTradeChart(id);
+    });
+  });
+}
+function deleteTrade(id){
+  if(!confirm("Delete this trade?")) return;
+  trades = trades.filter(x => x.id !== id);
+  saveJSON(LS_TRADES, trades);
+  renderTrades();
+}
+function loadTradeForEdit(id){
+  const t = trades.find(x=>x.id===id);
+  if(!t) return;
+
+  editId = t.id;
+  setEditMode(true);
+
+  form.trader.value = t.trader || "Me";
+  form.date.value = t.date || nowLocalInputValue();
+  form.symbol.value = t.symbol || "";
+  form.session.value = t.session || "Asia";
+  form.direction.value = t.direction || "BUY";
+  form.bias.value = t.bias || "Neutral";
+  form.setup.value = t.setup || "";
+  form.entry.value = t.entry ?? "";
+  form.sl.value = t.sl ?? "";
+  form.tp.value = t.tp ?? "";
+  form.riskPct.value = t.riskPct ?? (settings.defaultRisk ?? 1);
+  form.result.value = t.result || "WIN";
+  form.notes.value = t.notes || "";
+
+  for(const c of CHECKS){
+    const val = Boolean(t.checklist?.[c.id]);
+    checkState[c.id] = val;
+    const cb = el(`chk_${c.id}`);
+    if(cb) cb.checked = val;
+  }
+
+  attachedShotDataUrl = t.screenshot || null;
+  if(attachedShotDataUrl){
+    ui.shotImg.src = attachedShotDataUrl;
+    ui.shotText.textContent = "Saved screenshot";
+    ui.shotPreview.style.display = "flex";
+  } else {
+    ui.shotPreview.style.display = "none";
+  }
+
+  autoRFromResult();
+  updateGradeUI();
+  updateGuardUI();
+  updateTradeChips();
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+/* =========================
+   TradingView Widget
+========================= */
+function normalizeSymbolForTV(symbol){
+  const s = (symbol || "").trim().toUpperCase();
+  if(!s) return "";
+  if(s.includes(":")) return s;
+  return (settings.tvPrefix || "OANDA:") + s;
+}
+function ensureTVLoaded(){
+  if(!ui.tvSymbol.value){
+    const last = [...trades].sort((a,b)=>(b.createdAt||0)-(a.createdAt||0))[0];
+    if(last) ui.tvSymbol.value = normalizeSymbolForTV(last.symbol);
+  }
+}
+function loadTradingView(symbol, interval, theme){
+  ui.tvContainer.innerHTML = "";
+  const s = (symbol || "").trim();
+  if(!s){
+    ui.tvContainer.innerHTML = `<div style="padding:14px" class="muted">Enter a symbol first (e.g., OANDA:EURUSD)</div>`;
+    return;
+  }
+  const script = document.createElement("script");
+  script.type = "text/javascript";
+  script.src = "https://s3.tradingview.com/tv.js";
+  script.onload = () => {
+    new TradingView.widget({
+      autosize: true,
+      symbol: s,
+      interval: interval || "15",
+      timezone: "Etc/UTC",
+      theme: theme || "dark",
+      style: "1",
+      locale: "en",
+      enable_publishing: false,
+      allow_symbol_change: true,
+      container_id: "tvContainer"
+    });
+  };
+  ui.tvContainer.appendChild(script);
+}
+ui.btnLoadTV.addEventListener("click", ()=>{
+  loadTradingView(ui.tvSymbol.value.trim(), ui.tvInterval.value, ui.tvTheme.value);
+});
+ui.btnUseLastTrade.addEventListener("click", ()=>{
+  const last = [...trades].sort((a,b)=>(b.createdAt||0)-(a.createdAt||0))[0];
+  if(!last){ alert("No trades yet."); return; }
+  ui.tvSymbol.value = normalizeSymbolForTV(last.symbol);
+  loadTradingView(ui.tvSymbol.value.trim(), ui.tvInterval.value, ui.tvTheme.value);
+});
+function openTradeChart(id){
+  const t = trades.find(x=>x.id===id);
+  if(!t) return;
+  setTab("chart");
+  ui.tvSymbol.value = normalizeSymbolForTV(t.symbol);
+  loadTradingView(ui.tvSymbol.value.trim(), ui.tvInterval.value, ui.tvTheme.value);
+}
+
+/* =========================
+   Analytics: filtering
+========================= */
+function inRangeTrade(t, days){
+  if(days === "ALL") return true;
+  const d = Number(days);
+  if(!Number.isFinite(d)) return true;
+  const now = Date.now();
+  const ts = new Date(t.date).getTime();
+  return (now - ts) <= d*24*60*60*1000;
+}
+function analyticsFiltered(){
+  let list = [...trades];
+  const tr = ui.aTrader.value;
+  if(tr !== "ALL") list = list.filter(x=>x.trader===tr);
+  const range = ui.aRange.value;
+  list = list.filter(x=> inRangeTrade(x, range));
+  // sort by date ascending for curve
+  list.sort((a,b)=> new Date(a.date).getTime() - new Date(b.date).getTime());
+  return list;
+}
+
+/* =========================
+   Expectancy + Drawdown math
+========================= */
+function calcExpectancyStats(list){
+  const wins = list.filter(t=>t.result==="WIN");
+  const losses = list.filter(t=>t.result==="LOSS");
+  const total = list.length || 0;
+
+  const winRate = total ? wins.length/total : 0;
+  const lossRate = total ? losses.length/total : 0;
+
+  const avgWin = wins.length ? (wins.reduce((s,t)=> s + (Number(t.r)||0), 0) / wins.length) : 0;
+  const avgLoss = losses.length ? (losses.reduce((s,t)=> s + (Number(t.r)||0), 0) / losses.length) : 0; // negative usually
+
+  const expectancy = (winRate * avgWin) + (lossRate * avgLoss);
+
+  return { expectancy, avgWin, avgLoss, winRate };
+}
+
+function buildEquityAndDD(list){
+  let cum = 0;
+  let peak = 0;
+  let maxDD = 0; // negative value (or 0)
+  const eq = [];
+  const dd = [];
+
+  for(const t of list){
+    cum += (Number(t.r)||0);
+    peak = Math.max(peak, cum);
+    const drawdown = cum - peak; // 0 or negative
+    maxDD = Math.min(maxDD, drawdown);
+    eq.push(cum);
+    dd.push(drawdown);
+  }
+  return { eq, dd, maxDD };
+}
+
+/* =========================
+   Simple Canvas Chart (no libs)
+========================= */
+function drawLineChart(canvas, series, opts){
+  const ctx = canvas.getContext("2d");
+  const w = canvas.width, h = canvas.height;
+
+  // clear
+  ctx.clearRect(0,0,w,h);
+
+  // panel background
+  ctx.fillStyle = "rgba(7,11,18,0.18)";
+  ctx.fillRect(0,0,w,h);
+
+  const padL = 58, padR = 18, padT = 20, padB = 42;
+
+  // if empty
+  if(!series.length){
+    ctx.fillStyle = "rgba(155,176,201,0.9)";
+    ctx.font = "900 16px ui-sans-serif, system-ui";
+    ctx.fillText("No trades yet for this filter.", padL, padT+30);
+    return;
+  }
+
+  const minV = Math.min(...series);
+  const maxV = Math.max(...series);
+
+  // expand range a bit so flat lines still show
+  const range = (maxV - minV) || 1;
+  const minY = minV - range*0.08;
+  const maxY = maxV + range*0.08;
+
+  const x0 = padL, x1 = w - padR;
+  const y0 = padT, y1 = h - padB;
+
+  const xStep = (series.length <= 1) ? 0 : (x1 - x0) / (series.length - 1);
+  const yMap = (v) => y1 - ((v - minY) / (maxY - minY)) * (y1 - y0);
+
+  // grid
+  ctx.strokeStyle = "rgba(31,42,58,0.85)";
+  ctx.lineWidth = 1;
+
+  const gridLines = 5;
+  for(let i=0;i<=gridLines;i++){
+    const y = y0 + (i/gridLines)*(y1-y0);
+    ctx.beginPath();
+    ctx.moveTo(x0, y);
+    ctx.lineTo(x1, y);
+    ctx.stroke();
+  }
+
+  // axes labels (min/max)
+  ctx.fillStyle = "rgba(155,176,201,0.95)";
+  ctx.font = "900 12px ui-sans-serif, system-ui";
+  ctx.fillText(opts.title || "Chart", x0, 14);
+
+  ctx.font = "900 12px ui-monospace, Menlo, Consolas";
+  ctx.fillText(maxV.toFixed(2) + "R", 10, yMap(maxV)+4);
+  ctx.fillText(minV.toFixed(2) + "R", 10, yMap(minV)+4);
+
+  // line
+  ctx.strokeStyle = "rgba(96,165,250,0.95)";
+  ctx.lineWidth = 2.5;
+  ctx.beginPath();
+  series.forEach((v, i)=>{
+    const x = x0 + i*xStep;
+    const y = yMap(v);
+    if(i===0) ctx.moveTo(x,y);
+    else ctx.lineTo(x,y);
+  });
+  ctx.stroke();
+
+  // last point dot
+  const lastX = x0 + (series.length-1)*xStep;
+  const lastY = yMap(series[series.length-1]);
+  ctx.fillStyle = "rgba(96,165,250,0.95)";
+  ctx.beginPath();
+  ctx.arc(lastX, lastY, 4.5, 0, Math.PI*2);
+  ctx.fill();
+
+  // x labels: start/end
+  ctx.fillStyle = "rgba(155,176,201,0.95)";
+  ctx.font = "900 12px ui-sans-serif, system-ui";
+  ctx.fillText("1", x0, h-16);
+  ctx.fillText(String(series.length), x1-18, h-16);
+
+  // watermark
+  ctx.fillStyle = "rgba(155,176,201,0.35)";
+  ctx.font = "900 12px ui-sans-serif, system-ui";
+  ctx.fillText("Duo Journal Pro", w-140, 18);
+}
+
+function resizeCanvasToDisplaySize(canvas){
+  const rect = canvas.getBoundingClientRect();
+  const dpr = window.devicePixelRatio || 1;
+  const width = Math.max(300, Math.floor(rect.width * dpr));
+  const height = Math.max(260, Math.floor(rect.height * dpr));
+  if(canvas.width !== width || canvas.height !== height){
+    canvas.width = width;
+    canvas.height = height;
+    return true;
+  }
+  return false;
+}
+
+/* =========================
+   Tables (Setup / Session / Trader)
+========================= */
+function groupStats(list, keyFn){
+  const map = new Map();
+  for(const t of list){
+    const k = (keyFn(t) || "—").toString().trim() || "—";
+    if(!map.has(k)) map.set(k, []);
+    map.get(k).push(t);
+  }
+  const rows = [];
+  for(const [k, arr] of map.entries()){
+    const total = arr.length;
+    const wins = arr.filter(x=>x.result==="WIN").length;
+    const winPct = total ? (wins/total)*100 : 0;
+    const netR = arr.reduce((s,x)=> s + (Number(x.r)||0), 0);
+    const avgR = total ? netR/total : 0;
+    rows.push({ k, total, winPct, netR, avgR });
+  }
+  rows.sort((a,b)=> b.netR - a.netR);
+  return rows;
+}
+function renderGroupTable(tbody, rows){
+  tbody.innerHTML = "";
+  for(const r of rows){
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td>${escapeHtml(r.k)}</td>
+      <td>${r.total}</td>
+      <td>${r.winPct.toFixed(0)}%</td>
+      <td class="mono">${r.netR.toFixed(2)}</td>
+      <td class="mono">${r.avgR.toFixed(2)}</td>
+    `;
+    tbody.appendChild(tr);
+  }
+}
+
+/* =========================
+   Render Analytics (A)
+========================= */
+function renderAnalytics(){
+  const list = analyticsFiltered();
+  const k = computeKPIs(list);
+
+  ui.aTrades.textContent = `Trades: ${k.total}`;
+  ui.aNetR.textContent = `Net R: ${k.netR.toFixed(2)}R`;
+  ui.aNetR.className = `chip ${k.netR>=0 ? "good" : "bad"}`;
+  ui.aWin.textContent = `Win: ${k.winRate.toFixed(0)}%`;
+
+  const exp = calcExpectancyStats(list);
+  ui.kExpectancy.textContent = `${exp.expectancy.toFixed(2)}R`;
+  ui.kAvgWin.textContent = `${exp.avgWin.toFixed(2)}R`;
+  ui.kAvgLoss.textContent = `${exp.avgLoss.toFixed(2)}R`;
+
+  const curve = buildEquityAndDD(list);
+  ui.kMaxDD.textContent = `${curve.maxDD.toFixed(2)}R`;
+
+  // tables
+  renderGroupTable(ui.tblSetup, groupStats(list, t=> t.setup || "—"));
+  renderGroupTable(ui.tblSession, groupStats(list, t=> t.session || "—"));
+  renderGroupTable(ui.tblTrader, groupStats(list, t=> t.trader || "—"));
+
+  // chart draw
+  const canvas = ui.equityCanvas;
+  const changed = resizeCanvasToDisplaySize(canvas);
+
+  const mode = ui.chartMode.value;
+  if(mode === "equity"){
+    drawLineChart(canvas, curve.eq, { title: "Equity (Cumulative R)" });
+  }else{
+    drawLineChart(canvas, curve.dd, { title: "Drawdown (R) — closer to 0 is better" });
+  }
+}
+
+window.addEventListener("resize", ()=>{
+  // redraw chart if analytics tab is open
+  const active = document.querySelector(".tab.active")?.dataset?.tab;
+  if(active === "analytics") renderAnalytics();
+});
+ui.aTrader.addEventListener("change", renderAnalytics);
+ui.aRange.addEventListener("change", renderAnalytics);
+ui.chartMode.addEventListener("change", renderAnalytics);
+
+/* =========================
+   Import/Export/Reset
+========================= */
+function exportCSV(){
+  const headers = [
+    "id","trader","date","symbol","session","direction","bias","setup",
+    "entry","sl","tp","riskPct","result","r","grade","score","notes","createdAt","updatedAt"
+  ];
+  const rows = [headers.join(",")];
+  for(const t of trades){
+    const row = headers.map(h => csvCell(t[h]));
+    rows.push(row.join(","));
+  }
+  const blob = new Blob([rows.join("\n")], {type:"text/csv;charset=utf-8"});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `duo_trading_journal_${new Date().toISOString().slice(0,10)}.csv`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+}
+function backupJSON(){
+  const payload = { trades, settings, version:"pro_v2", exportedAt: new Date().toISOString() };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], {type:"application/json"});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `duo_trading_journal_backup_${new Date().toISOString().slice(0,10)}.json`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+}
+function importJSON(file){
+  const reader = new FileReader();
+  reader.onload = () => {
+    try{
+      const data = JSON.parse(reader.result);
+      if(Array.isArray(data)){
+        trades = data;
+      } else if(data && typeof data === "object"){
+        trades = Array.isArray(data.trades) ? data.trades : [];
+        if(data.settings) settings = { ...settings, ...data.settings };
+      } else {
+        throw new Error("Invalid JSON");
+      }
+      saveJSON(LS_TRADES, trades);
+      saveJSON(LS_SETTINGS, settings);
+      applyDefaultsToForm();
+      renderTrades();
+      if(document.querySelector(".tab.active")?.dataset?.tab === "analytics") renderAnalytics();
+      alert("Imported ✅");
+    }catch(e){
+      alert("Import failed. Make sure it’s a valid backup JSON.");
+    }
+  };
+  reader.readAsText(file);
+}
+ui.btnExportCSV.addEventListener("click", exportCSV);
+ui.btnBackupJSON.addEventListener("click", backupJSON);
+ui.btnImportJSON.addEventListener("click", ()=> ui.fileImport.click());
+ui.fileImport.addEventListener("change", (e)=>{
+  const file = e.target.files?.[0];
+  if(file) importJSON(file);
+  e.target.value = "";
+});
+ui.btnReset.addEventListener("click", ()=>{
+  const ok = confirm("This deletes ALL trades + settings in this browser. Continue?");
+  if(!ok) return;
+  trades = [];
+  saveJSON(LS_TRADES, trades);
+  settings = { defaultTrader:"Me", defaultRisk:1, dailyMaxR:2, weeklyMaxR:5, lossStop:2, tvPrefix:"OANDA:" };
+  saveJSON(LS_SETTINGS, settings);
+  initChecklist();
+  applyDefaultsToForm();
+  renderTrades();
+  alert("Reset done ✅");
+});
+
+/* =========================
+   Filter events
+========================= */
+[ui.fTrader, ui.fResult, ui.fGrade, ui.sort].forEach(x=> x.addEventListener("change", renderTrades));
+ui.search.addEventListener("input", renderTrades);
+
+/* =========================
+   Settings init & tab init
+========================= */
+function renderSettings(){
+  ui.setDefaultTrader.value = settings.defaultTrader || "Me";
+  ui.setDefaultRisk.value = settings.defaultRisk ?? 1;
+  ui.setDailyMaxR.value = settings.dailyMaxR ?? 2;
+  ui.setWeeklyMaxR.value = settings.weeklyMaxR ?? 5;
+  ui.setLossStop.value = settings.lossStop ?? 2;
+  ui.setTVPrefix.value = settings.tvPrefix ?? "OANDA:";
+}
+ui.btnSaveSettings.addEventListener("click", ()=>{
+  settings = {
+    defaultTrader: ui.setDefaultTrader.value,
+    defaultRisk: num(ui.setDefaultRisk.value) ?? 1,
+    dailyMaxR: num(ui.setDailyMaxR.value) ?? 2,
+    weeklyMaxR: num(ui.setWeeklyMaxR.value) ?? 5,
+    lossStop: Math.max(1, Math.floor(num(ui.setLossStop.value) ?? 2)),
+    tvPrefix: ui.setTVPrefix.value
+  };
+  saveJSON(LS_SETTINGS, settings);
+  applyDefaultsToForm();
+  alert("Settings saved ✅");
+});
+ui.btnApplySettings.addEventListener("click", applyDefaultsToForm);
+
+/* =========================
+   Tabs logic
+========================= */
+function setTab(name){
+  tabs.forEach(t => t.classList.toggle("active", t.dataset.tab === name));
+  Object.entries(sections).forEach(([k,sec]) => sec.classList.toggle("active", k === name));
+  if(name === "analytics") renderAnalytics();
+  if(name === "chart") ensureTVLoaded();
+  if(name === "settings") renderSettings();
+}
+tabs.forEach(t => t.addEventListener("click", () => setTab(t.dataset.tab)));
+
+/* =========================
+   Init
+========================= */
+initChecklist();
+form.date.value = nowLocalInputValue();
+renderSettings();
+applyDefaultsToForm();
+autoRFromResult();
+renderTrades();
+updateGuardUI();
+updateTradeChips();
+</script>
+</body>
+</html>
